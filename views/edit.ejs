@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Edit Blog Post</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #eef2ff, #f8fafc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .edit-card {
+      width: 100%;
+      max-width: 540px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 32px 34px 36px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+    }
+
+    .edit-title {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .edit-subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #64748b;
+      margin-bottom: 26px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #c7d2fe;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.25);
+    }
+
+    textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-save {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+    }
+
+    .btn-cancel {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    @media (max-width: 480px) {
+      .edit-card {
+        padding: 26px 22px 30px;
+      }
+
+      .edit-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="edit-card">
+    <h1 class="edit-title">Edit Blog Post</h1>
+    <p class="edit-subtitle">Update your article details</p>
+
+
+      <form action="/post/<%= post.id %>?_method=PUT" method="post">
+    <div class="form-group">
+      <label>Post Title</label>
+      <input type="text" name="title" value="<%= post.title %>">
+    </div>
+
+    <div class="form-group">
+      <label>Author</label>
+      <input type="text" value="<%= post.author %>" disabled>
+    </div>
+
+    <div class="form-group">
+      <label>Image URL</label>
+      <input type="url" name="imageUrl" value="<%= post.image %>">
+    </div>
+
+    <div class="form-group">
+      <label>Content</label>
+      <textarea name="content"><%= post.content %></textarea>
+    </div>
+
+    <div class="btn-group">
+      <button  type="submit" class="btn btn-save">Update Post</button>
+      <button class="btn btn-cancel">Cancel</button>
+    </div>
+      </form>
+  </div>
+
+</body>
+</html>

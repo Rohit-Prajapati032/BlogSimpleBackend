@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= post.title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #f4f6fb, #eef1f8);
+      min-height: 100vh;
+      color: #111;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      background: #0f172a;
+      padding: 16px 28px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* ===== Main Card ===== */
+    .wrapper {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .post-card {
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+    }
+
+    .post-card img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+    }
+
+    .content {
+      padding: 30px 34px 36px;
+    }
+
+    .title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .meta {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+    }
+
+    .badge {
+      background: #eef2ff;
+      color: #4338ca;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .text {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #334155;
+      margin-bottom: 30px;
+    }
+
+    /* ===== Buttons ===== */
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-edit {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+    }
+
+    .btn-delete {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .btn-delete:hover {
+      background: #dc2626;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 600px) {
+      .title {
+        font-size: 1.6rem;
+      }
+
+      .post-card img {
+        height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="/">← Back</a>
+    <span>Blog Details</span>
+  </div>
+
+  <!-- Post -->
+  <div class="wrapper">
+    <div class="post-card">
+      <img src="<%= post.image %>" alt="<%= post.title %>">
+
+      <div class="content">
+        <h1 class="title"><%= post.title %></h1>
+
+        <div class="meta">
+          <span class="badge">✍️ <%= post.author %></span>
+          <span class="badge">📅 <%= post.createdAt %></span>
+        </div>
+
+        <p class="text">
+          <%= post.content %>
+        </p>
+
+        <div class="actions">
+          <a href="/post/<%= post.id %>/edit" class="btn btn-edit">✏️ Edit</a>
+
+          <form action="/post/<%= post.id %>?_method=DELETE" method="POST">
+            <button class="btn btn-delete">🗑️ Delete</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Blog Post</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #eef2ff, #f8fafc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===== Form Card ===== */
+    .form-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      padding: 26px 28px 28px;
+      border-radius: 20px;
+      box-shadow: 0 22px 45px rgba(0,0,0,0.14);
+    }
+
+    .form-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .form-subtitle {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    /* ===== Input Group ===== */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #c7d2fe;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.22);
+    }
+
+    textarea {
+      resize: none;
+      height: 90px;
+    }
+
+    /* ===== Button ===== */
+    .btn {
+      width: 100%;
+      margin-top: 8px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border: none;
+      color: #fff;
+      padding: 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(99,102,241,0.4);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 480px) {
+      .form-card {
+        padding: 22px 20px 24px;
+      }
+
+      .form-title {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <form class="form-card" action="/post" method="post">
+    <h1 class="form-title">Create Blog Post</h1>
+    <p class="form-subtitle">Add a new article</p>
+
+    <div class="form-group">
+      <label>Blog Title</label>
+      <input type="text" placeholder="HTML & CSS for Beginners" name="title">
+    </div>
+
+    <div class="form-group">
+      <label>Author Name</label>
+      <input type="text" placeholder="Subhash" name="author">
+    </div>
+
+    <div class="form-group">
+      <label>Image URL</label>
+      <input type="url" placeholder="https://images.unsplash.com/..." name="imageUrl">
+    </div>
+
+    <div class="form-group">
+      <label>Content</label>
+      <textarea placeholder="HTML website ka structure banata hai aur CSS usko design deta hai." name="content"></textarea>
+    </div>
+
+    <button class="btn">Publish Post</button>
+  </form>
+
+</body>
+</html>
